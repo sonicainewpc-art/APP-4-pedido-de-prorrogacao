@@ -1,4 +1,33 @@
 import streamlit as st
+
+# --- SISTEMA DE CONTROLO DE ACESSO ---
+# Defina a senha que deseja (exemplo: "Sonic2026")
+SENHA_CORRETA = "Sonic2026"
+
+if "autenticado" not in st.session_state:
+    st.session_state.autenticado = False
+
+def check_password():
+    if st.session_state.autenticado:
+        return True
+
+    st.title("🔐 Acesso Restrito")
+    st.warning("Esta ferramenta precisa da autorização explícita do seu autor (SonicAI) para o seu uso profissional.")
+
+    password = st.text_input("Introduza a senha de acesso:", type="password")
+    if st.button("Entrar"):
+        if password == SENHA_CORRETA:
+            st.session_state.autenticado = True
+            st.rerun() # Recarrega a página para liberar a app
+        else:
+            st.error("Senha incorreta. Solicite acesso ao SonicAI.")
+    return False
+
+if not check_password():
+    st.stop() # Para a execução aqui e não mostra o resto da app
+# --- FIM DO SISTEMA DE ACESSO ---
+
+import streamlit as st
 import pandas as pd
 from datetime import datetime, date
 from fpdf import FPDF
